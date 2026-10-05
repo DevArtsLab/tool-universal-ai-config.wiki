@@ -94,7 +94,7 @@ ai-config get-config devin
 
 Exits non-zero if the unified config cannot be read.
 
-## `ai-config sync [--provider NAME] [--project] [--all] [--dry-run]`
+## `ai-config sync [--provider NAME] [--project] [--all] [--prune] [--dry-run]`
 
 Write the unified config back to each provider's native files. This is the
 export direction: `migrate` imports provider configs into `~/.agents/`, and
@@ -106,7 +106,29 @@ ai-config sync                     # sync all detected providers
 ai-config sync --provider cursor   # sync one provider (repeatable flag)
 ai-config sync --all               # sync every known provider
 ai-config sync --project           # project-level targets (must be in a repo)
+ai-config sync --prune             # remove MCP servers no longer in scope
 ```
+
+By default sync merges: existing keys in provider files are preserved, so
+servers added outside the unified config survive a sync. `--prune` makes the
+provider's MCP list an exact mirror of its scoped unified set, removing
+extras. Pruned files get a `.backup` copy first; combine with `--dry-run` to
+preview removals safely.
+
+Per-provider MCP scoping lives in `~/.agents/config/config.json`:
+
+```json
+{
+  "providers": {
+    "cursor": { "mcp": { "include": ["github"] } },
+    "claude": { "mcp": { "exclude": ["internal-tools"] } }
+  }
+}
+```
+
+`include` is an allowlist; `exclude` filters the full set. Use it to keep
+credential-bearing servers out of providers that don't need them. See
+[[Configuration]].
 
 What gets written per provider:
 

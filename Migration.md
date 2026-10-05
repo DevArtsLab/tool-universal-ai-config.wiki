@@ -21,6 +21,25 @@ JSON, TOML, and YAML configs are all read. Provider-native MCP shapes
 tables) are normalized into the unified `mcpServers` format on import,
 and translated back on `ai-config sync`.
 
+Legacy lineage is covered: Windsurf migration reads Codeium-era paths
+(`~/.codeium/mcp_config.json`, `~/.codeium/config.json`) alongside current
+`~/.windsurf/` locations, and Devin detection covers both `~/.config/devin/`
+(active config) and `~/.devin/` (application data). Detection only requires
+the directory to exist: real dirs, symlinks, and stale compat links all
+count, and contents decide what gets imported.
+
+## Duplicates and conflicts
+
+When multiple providers define the same MCP server name:
+
+- **Identical configs** merge into one entry (the second import is skipped).
+- **Conflicting configs** are kept: the provider's version lands under a
+  `<name>.<provider>` alias like `github.cursor`, the existing unified entry
+  is untouched, and the conflict is printed during migration.
+
+Nothing is silently overwritten. Rename the alias or merge the definitions
+manually in `~/.agents/config/mcp-config.json`.
+
 ## Migrate everything
 
 ```bash
@@ -67,15 +86,9 @@ Originals are preserved as `*.backup` files next to the legacy configs. To roll 
 
 ## For provider authors
 
-To make your provider migratable, register its legacy paths:
-
-```python
-from universal_ai_config.migration import ProviderMigrator
-
-ProviderMigrator.LEGACY_PATHS["your-provider"] = {
-    "user": "~/.your-provider/config.json",
-    "project": ".your-provider/config.json",
-}
-```
+Providers are registered in `universal_ai_config/providers.py` via a
+`ProviderSpec` entry covering detect paths, migration read paths, sync
+targets, and MCP shape translation. Migration iterates the registry, so a
+new entry is picked up automatically.
 
 See [[Provider Integration]].

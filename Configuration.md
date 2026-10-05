@@ -69,12 +69,12 @@
 
 Top-level keys:
 
-| Key | Purpose |
-| --- | ------- |
-| `shared` | Settings applied to every provider unless overridden |
-| `providers` | Per-provider overrides keyed by provider name |
+| Key          | Purpose                                                       |
+| ------------ | ------------------------------------------------------------- |
+| `shared`     | Settings applied to every provider unless overridden          |
+| `providers`  | Per-provider overrides keyed by provider name                 |
 | `mcpServers` | MCP server definitions (kept in `mcp-config.json`, merged in) |
-| `skills` | `enabled` list plus `paths` to search for skills |
+| `skills`     | `enabled` list plus `paths` to search for skills              |
 
 ## MCP servers
 
@@ -92,6 +92,25 @@ MCP servers live in `~/.agents/config/mcp-config.json`:
 ```
 
 Project MCP servers go in `.ai/mcp-config.json`, personal additions in `.ai/mcp-config.local.json`.
+
+## Per-provider MCP scoping
+
+By default `ai-config sync` gives every provider the full unified server set. Scope it in `providers.<name>.mcp`:
+
+```json
+{
+  "providers": {
+    "cursor": { "mcp": { "include": ["github", "filesystem"] } },
+    "claude": { "mcp": { "exclude": ["internal-tools"] } }
+  }
+}
+```
+
+- `include`: allowlist, only these servers are written to that provider
+- `exclude`: these servers are dropped from the full set
+- Neither key: provider gets everything
+
+`--prune` honors the same scope: it removes only servers outside the provider's scoped set, and only from that provider's MCP file.
 
 ## Precedence
 
