@@ -22,7 +22,7 @@ This creates the unified directory structure under `~/.agents/`:
 ai-config migrate
 ```
 
-Detects existing Devin, Windsurf, and Claude configs and migrates them, backing up originals with a `.backup` extension. See [[Migration]] for details.
+Detects existing configs from all supported providers (Devin, Windsurf, Claude, Cursor, Codex, Gemini, VS Code, Zed, Continue) and migrates them, backing up originals with a `.backup` extension. See [[Migration]] for details.
 
 ## Per-project setup
 
@@ -96,7 +96,6 @@ your-project/.ai/    # project-local config
       }
     }
   },
-  "mcpServers": {},
   "skills": {
     "enabled": [],
     "paths": ["~/.agents/skills/", ".ai/skills/"]
@@ -104,4 +103,4 @@ your-project/.ai/    # project-local config
 }
 ```
 
-See [[Configuration]] for the full format and precedence rules.
+MCP servers live in `~/.agents/config/mcp-config.json` under the `context_servers` key - see [[Configuration]] for the full format and precedence rules.

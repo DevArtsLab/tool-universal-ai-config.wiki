@@ -47,7 +47,7 @@ Originals are backed up as `*.backup` files. See [[Migration]] for rollback step
 `ai-config validate` prints each failing check. Common fixes:
 
 - Missing directories: run `ai-config init`
-- Missing keys in `config.json`: add `shared`, `providers`, `mcpServers`, `skills` (an empty object/list is fine)
+- Missing keys in `config.json`: add `shared`, `providers`, `context_servers`, `skills` (an empty object/list is fine)
 - Invalid JSON: fix the syntax in `~/.agents/config/config.json`
 
 ## Project commands fail outside a repo

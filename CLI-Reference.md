@@ -33,7 +33,7 @@ ai-config migrate --all-projects  # scan all projects, move skills to ~/.agents/
 
 Behavior:
 
-- Without flags: migrates user-level configs for all detected providers (Devin, Windsurf, Claude).
+- Without flags: migrates user-level configs for all detected providers (Devin, Windsurf, Claude, Cursor, Codex, Gemini, VS Code, Zed, Continue).
 - With a provider name: migrates only that provider. Exits non-zero if the provider is unknown.
 - `--project`: finds the project root (via `.git` or `.ai`) and migrates project-level provider configs. Errors if you are not inside a project.
 - `--all-projects`: scans all projects and migrates their skills into the global `~/.agents/skills` directory.
@@ -51,7 +51,7 @@ ai-config validate
 Checks:
 
 - `config`, `data`, `state`, and `cache` directories exist
-- `config.json` parses and contains `shared`, `providers`, `mcpServers`, and `skills`
+- `config.json` parses and contains `shared`, `providers`, `context_servers`, and `skills`
 - Each configured provider and MCP server is listed
 - Skills directory counts `*/SKILL.md` entries
 - If inside a project, reports `.ai/config.json` and `.ai/config.local.json` presence
@@ -80,7 +80,7 @@ Requires a git repository (finds the root via `.git`). Creates:
 - `.ai/config.json` with default permissions and `read_config_from` flags
 - `.ai/AGENTS.md` for project rules
 - `.ai/skills/` directory
-- `.gitignore` entries for `.ai/config.local.json` and `.ai/mcp_config.local.json`
+- `.gitignore` entries for `.ai/config.local.json` and `.ai/mcp-config.local.json`
 
 Does nothing if `.ai/` already exists.
 
@@ -132,8 +132,9 @@ Per-provider MCP scoping lives in `~/.agents/config/config.json`:
 ```
 
 `include` is an allowlist; `exclude` filters the full set. Use it to keep
-credential-bearing servers out of providers that don't need them. See
-[[Configuration]].
+credential-bearing servers out of providers that don't need them. Servers
+flagged `"disabled": true` in `mcp-config.json` are never exported, even
+when named in `include`. See [[Configuration]].
 
 What gets written per provider:
 

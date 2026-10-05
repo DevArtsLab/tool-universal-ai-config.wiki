@@ -18,7 +18,7 @@
 
 JSON, TOML, and YAML configs are all read. Provider-native MCP shapes
 (Zed `context_servers`, VS Code `servers`, Continue's list, Codex TOML
-tables) are normalized into the unified `mcpServers` format on import,
+tables) are normalized into the unified `context_servers` format on import,
 and translated back on `ai-config sync`.
 
 Legacy lineage is covered: Windsurf migration reads Codeium-era paths

@@ -10,7 +10,7 @@
     config.json        # unified config: all providers read this
     mcp-config.json    # shared MCP servers
     AGENTS.md          # shared rules
-    skills/            # shared skills (one dir per skill, each with SKILL.md)
+  skills/              # shared skills (one dir per skill, each with SKILL.md)
   data/
     memory/            # long-term memory, datasets
     plugins/           # plugins
@@ -59,7 +59,6 @@
       }
     }
   },
-  "mcpServers": {},
   "skills": {
     "enabled": ["skill-name"],
     "paths": ["~/.agents/skills/", ".ai/skills/"]
@@ -69,20 +68,20 @@
 
 Top-level keys:
 
-| Key          | Purpose                                                       |
-| ------------ | ------------------------------------------------------------- |
-| `shared`     | Settings applied to every provider unless overridden          |
-| `providers`  | Per-provider overrides keyed by provider name                 |
-| `mcpServers` | MCP server definitions (kept in `mcp-config.json`, merged in) |
-| `skills`     | `enabled` list plus `paths` to search for skills              |
+| Key               | Purpose                                                                     |
+| ----------------- | --------------------------------------------------------------------------- |
+| `shared`          | Settings applied to every provider unless overridden                        |
+| `providers`       | Per-provider overrides keyed by provider name                               |
+| `context_servers` | MCP server definitions (lives in `mcp-config.json`, merged in at read time) |
+| `skills`          | `enabled` list plus `paths` to search for skills                            |
 
 ## MCP servers
 
-MCP servers live in `~/.agents/config/mcp-config.json`:
+MCP servers live in `~/.agents/config/mcp-config.json` under the `context_servers` key:
 
 ```json
 {
-  "mcpServers": {
+  "context_servers": {
     "github": {
       "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-github"]
@@ -90,6 +89,10 @@ MCP servers live in `~/.agents/config/mcp-config.json`:
   }
 }
 ```
+
+The legacy `mcpServers` key is still accepted on read; writes always use `context_servers`.
+
+A server can be kept in the store without being exported by flagging it `"disabled": true` - sync skips disabled servers entirely, even when they are named in a provider's `include` list. Useful for dormant entries you may re-enable later.
 
 Project MCP servers go in `.ai/mcp-config.json`, personal additions in `.ai/mcp-config.local.json`.
 

@@ -1,6 +1,6 @@
 # Provider Integration
 
-How AI providers (Devin, Windsurf, Claude, etc.) integrate with the universal configuration system. The package has no third-party dependencies, so it is safe to add to any provider.
+How AI providers (Devin, Windsurf, Claude, etc.) integrate with the universal configuration system. Runtime dependencies are small (`tomli` on Python <3.11, `tomli-w`, `pyyaml`), so it is safe to add to any provider.
 
 ## What the system provides
 
@@ -43,7 +43,7 @@ allow_rules = permissions.get("allow", [])
 deny_rules = permissions.get("deny", [])
 ask_rules = permissions.get("ask", [])
 
-for name, server in provider_config.get("mcpServers", {}).items():
+for name, server in provider_config.get("context_servers", {}).items():
     initialize_mcp_server(name, server)
 
 skills = provider_config.get("skills", {})
@@ -152,7 +152,7 @@ class MyAIProvider:
             return self.config.get_merged_config(cwd=self.cwd)
         except ConfigError:
             return {"model": "default-model", "permissions": {},
-                    "mcpServers": {}, "skills": {}}
+                    "context_servers": {}, "skills": {}}
 
     @property
     def model(self) -> str:
@@ -160,7 +160,7 @@ class MyAIProvider:
 
     @property
     def mcp_servers(self) -> dict:
-        return self._config.get("mcpServers", {})
+        return self._config.get("context_servers", {})
 ```
 
 A longer worked example lives in `PROVIDER_INTEGRATION.md` in the repo.

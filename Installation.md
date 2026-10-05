@@ -71,12 +71,12 @@ You should see the help output listing all commands. See [[CLI Reference]] for d
 
 ## Platform notes
 
-| Platform | Config | Data | State | Cache |
-| -------- | ------ | ---- | ----- | ----- |
-| Linux / macOS | `~/.agents/config/` | `~/.agents/data/` | `~/.agents/state/` | `~/.agents/cache/` |
-| Windows | `%APPDATA%\ai\` | `%LOCALAPPDATA%\ai\` | `%LOCALAPPDATA%\ai\state\` | `%LOCALAPPDATA%\ai\cache\` |
+| Platform      | Config                          | Data                          | State                          | Cache                          |
+| ------------- | ------------------------------- | ----------------------------- | ------------------------------ | ------------------------------ |
+| Linux / macOS | `~/.agents/config/`             | `~/.agents/data/`             | `~/.agents/state/`             | `~/.agents/cache/`             |
+| Windows       | `%USERPROFILE%\.agents\config\` | `%USERPROFILE%\.agents\data\` | `%USERPROFILE%\.agents\state\` | `%USERPROFILE%\.agents\cache\` |
 
-Linux and macOS follow the XDG Base Directory conventions under `~/.agents/`.
+Every platform uses `~/.agents/`; set `AGENT_CONFIG_HOME` to relocate the base directory.
 
 ## Uninstall
 
