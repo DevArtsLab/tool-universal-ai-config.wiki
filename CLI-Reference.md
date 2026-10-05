@@ -33,7 +33,7 @@ ai-config migrate --all-projects  # scan all projects, move skills to ~/.agents/
 
 Behavior:
 
-- Without flags: migrates user-level configs for all detected providers (Devin, Windsurf, Claude, Cursor, Codex, Gemini, VS Code, Zed, Continue).
+- Without flags: migrates user-level configs for all detected providers (Devin, Windsurf, Claude, Cursor, Codex, Gemini, VS Code, Copilot CLI, Zed, Continue).
 - With a provider name: migrates only that provider. Exits non-zero if the provider is unknown.
 - `--project`: finds the project root (via `.git` or `.ai`) and migrates project-level provider configs. Errors if you are not inside a project.
 - `--all-projects`: scans all projects and migrates their skills into the global `~/.agents/skills` directory.

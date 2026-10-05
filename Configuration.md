@@ -126,6 +126,8 @@ From highest to lowest:
 
 A provider integration should deep-merge in that order. See [[Provider Integration]].
 
+**Trust boundary:** project `.ai/` directories are only loaded when both the `.ai` directory and its parent are owned by the current user. Configs owned by other users are skipped with a `SecurityWarning` — this blocks config injection from shared directories. On platforms where ownership cannot be verified (Windows), the config loads with a warning instead.
+
 ## Permissions model
 
 Permissions are three rule lists:

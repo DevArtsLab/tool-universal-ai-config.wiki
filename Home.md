@@ -10,7 +10,9 @@ A unified configuration system for AI agents across multiple providers (Devin, W
 - **Two-way sync**: `ai-config sync` writes the unified config back to each
   provider's native files (MCP servers, rules, skills, settings)
 - **Wide provider coverage**: Devin, Windsurf, Claude, Cursor, Codex,
-  Gemini, VS Code/Copilot, Zed, Continue
+  Gemini, VS Code, Copilot CLI, Zed, Continue
+- **Project config trust checks**: `.ai/` directories owned by other users
+  are skipped, so shared directories cannot inject configuration
 - **Project-local config**: per-project settings with a `.ai/` directory
 - **Shared resources**: MCP servers and skills shared across providers
 - **Provider overrides**: provider-specific settings when you need them

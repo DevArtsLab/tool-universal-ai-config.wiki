@@ -22,7 +22,7 @@ This creates the unified directory structure under `~/.agents/`:
 ai-config migrate
 ```
 
-Detects existing configs from all supported providers (Devin, Windsurf, Claude, Cursor, Codex, Gemini, VS Code, Zed, Continue) and migrates them, backing up originals with a `.backup` extension. See [[Migration]] for details.
+Detects existing configs from all supported providers (Devin, Windsurf, Claude, Cursor, Codex, Gemini, VS Code, Copilot CLI, Zed, Continue) and migrates them, backing up originals with a `.backup` extension. See [[Migration]] for details.
 
 ## Per-project setup
 

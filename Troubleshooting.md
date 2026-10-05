@@ -54,6 +54,17 @@ Originals are backed up as `*.backup` files. See [[Migration]] for rollback step
 
 `init-project` and `migrate --project` require a git repository (they locate the root via `.git` or `.ai`). Initialize git first or run from inside the project.
 
+## `SecurityWarning: Skipping untrusted project config`
+
+When resolving project configuration, `ai-config` only loads `.ai/` directories that are **owned by the current user** (the `.ai` directory itself and its parent). This prevents configuration injection in shared or world-writable directories such as `/tmp` — another user could otherwise plant a `config.json` or `mcp-config.json` that merges into your settings and gets exported to provider files.
+
+If you see this warning:
+
+- You are running `ai-config` from a directory owned by someone else (e.g. a shared workspace).
+- Move into a directory you own, or pass explicit paths instead of relying on project discovery.
+
+On Windows, ownership cannot be verified, so configs load with a warning instead of being skipped.
+
 ## Clean reinstall
 
 ```bash
