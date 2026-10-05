@@ -102,12 +102,17 @@ export direction: `migrate` imports provider configs into `~/.agents/`, and
 
 ```bash
 ai-config sync --dry-run           # preview every write, touch nothing
-ai-config sync                     # sync all detected providers
+ai-config sync                     # sync providers opted in via config
 ai-config sync --provider cursor   # sync one provider (repeatable flag)
 ai-config sync --all               # sync every known provider
 ai-config sync --project           # project-level targets (must be in a repo)
 ai-config sync --prune             # remove MCP servers no longer in scope
 ```
+
+**Sync is opt-in.** Bare `ai-config sync` only writes to providers with
+`"providers.<name>.sync": true` in `config.json`. Detection alone never
+pushes config (or credentials in MCP `env`) into a provider file. Providers
+can instead read the unified config directly - see [[Provider Integration]].
 
 By default sync merges: existing keys in provider files are preserved, so
 servers added outside the unified config survive a sync. `--prune` makes the

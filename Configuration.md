@@ -95,7 +95,7 @@ Project MCP servers go in `.ai/mcp-config.json`, personal additions in `.ai/mcp-
 
 ## Per-provider MCP scoping
 
-By default `ai-config sync` gives every provider the full unified server set. Scope it in `providers.<name>.mcp`:
+Sync is opt-in per provider: `"providers.<name>.sync": true` enables export, otherwise `ai-config sync` (no flags) writes nothing to that provider. Once enabled, `providers.<name>.mcp` scopes which servers it gets:
 
 ```json
 {
