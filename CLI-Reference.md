@@ -94,6 +94,38 @@ ai-config get-config devin
 
 Exits non-zero if the unified config cannot be read.
 
+## `ai-config sync [--provider NAME] [--project] [--all] [--dry-run]`
+
+Write the unified config back to each provider's native files. This is the
+export direction: `migrate` imports provider configs into `~/.agents/`, and
+`sync` renders `~/.agents/` back out to native locations.
+
+```bash
+ai-config sync --dry-run           # preview every write, touch nothing
+ai-config sync                     # sync all detected providers
+ai-config sync --provider cursor   # sync one provider (repeatable flag)
+ai-config sync --all               # sync every known provider
+ai-config sync --project           # project-level targets (must be in a repo)
+```
+
+What gets written per provider:
+
+- **MCP servers**: translated to each provider's shape - `mcpServers`
+  (Cursor, Claude, Windsurf, Devin, Gemini), `servers` with `type` fields
+  (VS Code), `context_servers` (Zed, stdio only), TOML `[mcp_servers.*]`
+  (Codex), or a YAML list (Continue)
+- **Rules**: unified `AGENTS.md` content written as a managed block
+  (`<!-- BEGIN ai-config managed -->` markers) in file targets like
+  `CLAUDE.md`, `GEMINI.md`, `.rules`, `.github/copilot-instructions.md`,
+  or as dedicated files like `.cursor/rules/ai-config.mdc`
+- **Provider settings**: `providers.<name>` settings merged into the
+  provider's native config file
+- **Skills**: `~/.agents/skills/*` copied to provider skills directories
+
+Existing native files are merged, not overwritten - other keys in a
+provider's config file are preserved, and managed-block rules can be
+re-synced safely.
+
 ## `ai-config set-config <provider> <key> <value>`
 
 Set a single configuration value for a provider.

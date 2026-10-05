@@ -4,11 +4,22 @@
 
 ## Detected providers
 
-| Provider | User config | Project config |
-| -------- | ----------- | -------------- |
-| Devin CLI | `~/.config/devin/config.json` | `.devin/config.json` |
-| Windsurf | `~/.windsurf/config.json` | `.windsurf/config.json` |
-| Claude | `~/.config/claude/config.json` | `.claude/config.json` |
+| Provider   | User config                                       | Project config                                        |
+| ---------- | ------------------------------------------------- | ----------------------------------------------------- |
+| Devin CLI  | `~/.config/devin/config.json`                     | `.devin/config.json`                                  |
+| Windsurf   | `~/.windsurf/config.json`                         | `.windsurf/config.json`                               |
+| Claude     | `~/.claude/settings.json`, `~/.claude.json`       | `.claude/settings.json`, `.mcp.json`                  |
+| Cursor     | `~/.cursor/settings.json`, `~/.cursor/mcp.json`   | `.cursor/mcp.json`, `.cursor/rules/`                  |
+| Codex CLI  | `~/.codex/config.toml` (TOML)                     | `AGENTS.md`                                           |
+| Gemini CLI | `~/.gemini/settings.json`                         | `.gemini/settings.json`                               |
+| VS Code    | `<user-dir>/mcp.json`                             | `.vscode/mcp.json`, `.github/copilot-instructions.md` |
+| Zed        | `~/.config/zed/settings.json` (`context_servers`) | `.zed/settings.json`, `.rules`                        |
+| Continue   | `~/.continue/config.yaml` (YAML)                  | `.continue/config.yaml`                               |
+
+JSON, TOML, and YAML configs are all read. Provider-native MCP shapes
+(Zed `context_servers`, VS Code `servers`, Continue's list, Codex TOML
+tables) are normalized into the unified `mcpServers` format on import,
+and translated back on `ai-config sync`.
 
 ## Migrate everything
 

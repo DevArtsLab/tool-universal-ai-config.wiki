@@ -86,15 +86,32 @@ except ConfigError:
 
 ## 6. Support migration
 
-Register your provider's legacy paths so `ai-config migrate` picks it up:
+Register your provider in the registry (`providers.py`) so `ai-config migrate`
+imports its config and `ai-config sync` can write back to it:
 
 ```python
-from universal_ai_config.migration import ProviderMigrator
+from universal_ai_config.providers import PROVIDERS, ProviderSpec, SyncTargets
 
-ProviderMigrator.LEGACY_PATHS["your-provider"] = {
-    "user": "~/.your-provider/config.json",
-    "project": ".your-provider/config.json",
-}
+PROVIDERS["your-provider"] = ProviderSpec(
+    name="your-provider",
+    display="Your Provider",
+    detect_paths=["~/.your-provider"],          # any existing path = installed
+    read_paths={                                 # scanned during migration
+        "user_config": ["~/.your-provider/config.json"],
+        "user_mcp": ["~/.your-provider/mcp_config.json"],
+        "project_config": [".your-provider/config.json"],
+        "project_mcp": [".your-provider/mcp_config.json"],
+    },
+    user=SyncTargets(                            # where sync writes back
+        config_file="~/.your-provider/config.json",
+        mcp_file="~/.your-provider/mcp_config.json",
+        mcp_key="mcpServers",
+        mcp_style="map",                         # map | vscode | zed | list
+        rules_path="~/.your-provider/AGENTS.md",
+        rules_mode="file",                       # file | mdc_dir | md_dir
+        skills_dir="~/.your-provider/skills",
+    ),
+)
 ```
 
 ## Best practices
