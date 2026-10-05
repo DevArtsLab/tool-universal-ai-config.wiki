@@ -33,12 +33,18 @@ count, and contents decide what gets imported.
 When multiple providers define the same MCP server name:
 
 - **Identical configs** merge into one entry (the second import is skipped).
-- **Conflicting configs** are kept: the provider's version lands under a
-  `<name>.<provider>` alias like `github.cursor`, the existing unified entry
-  is untouched, and the conflict is printed during migration.
+- **Name schemes are normalized**: registry names like
+  `io.github.github/github-mcp-server` or `mcp-foo` match a unified `foo`
+  entry, and empty fields injected by native formats (`env: {}`) do not count
+  as differences.
+- **Exact-name conflicts** keep both: the provider's version lands under a
+  `<name>.<provider>` alias like `github.cursor`.
+- **Similar-name conflicts** (normalized match, different config, unique
+  name) are imported as-is with a "looks similar to" note.
 
-Nothing is silently overwritten. Rename the alias or merge the definitions
-manually in `~/.agents/config/mcp-config.json`.
+Nothing is silently overwritten. Format limitations matter too: if a provider
+cannot express a field (e.g. zed drops `disabled`), a sync-out/migrate-in
+round trip produces a genuinely different config and will alias.
 
 ## Migrate everything
 
